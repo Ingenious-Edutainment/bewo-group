@@ -1,0 +1,30 @@
+import type { MetadataRoute } from "next";
+
+const siteUrl = "https://www.bewo-group.de";
+const publicRoutes = [
+  "/",
+  "/wohnen",
+  "/energie",
+  "/verbrauch",
+  "/pflege",
+  "/uvi",
+  "/knowledge-center",
+  "/kontakt",
+  "/impressum",
+  "/datenschutz",
+  "/nutzungsbedingungen",
+  "/haftungsausschluss",
+  "/wohnflaechenrechner",
+  "/heizkostenrechner",
+  "/stromkostenrechner",
+  "/wasserkostenrechner",
+  "/verbrauchsrechner",
+  "/pflegegrad-rechner",
+  "/pflegegeld-rechner",
+] as const;
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  return publicRoutes.map((route) => ({
+    url: new URL(route, siteUrl).toString(),
+  }));
+}
