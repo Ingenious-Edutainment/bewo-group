@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 
 const { knowledgeAreas } = await import("../src/data/knowledgeCenter.ts");
 
-test("knowledge center has fourteen unique topics and at least forty unique questions", () => {
-  assert.equal(knowledgeAreas.length, 14);
+test("knowledge center has fifteen unique topics and at least forty unique questions", () => {
+  assert.equal(knowledgeAreas.length, 15);
   assert.equal(new Set(knowledgeAreas.map((area) => area.id)).size, knowledgeAreas.length);
   const questions = knowledgeAreas.flatMap((area) => area.questions);
   assert.ok(questions.length >= 40);
@@ -36,4 +36,9 @@ test("required questions and important limitations are documented", () => {
     assert.ok(questions.some((item) => item.question === question), question);
   }
   assert.match(questions.find((item) => item.question === "Werden neue Bewertungen berechnet?").answer, /keine zusätzlichen Scores/);
+  const dashboard = knowledgeAreas.find((area) => area.id === "bewo-dashboard");
+  assert.ok(dashboard);
+  for (const question of ["Was ist das Dashboard?", "Was ist der UVI?", "Warum werden mehrere Werte kombiniert?", "Wie hängen die Bewertungen zusammen?", "Warum reicht ein einzelner Rechner nicht aus?"]) {
+    assert.ok(dashboard.questions.some((item) => item.question === question), question);
+  }
 });

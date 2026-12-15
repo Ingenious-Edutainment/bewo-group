@@ -5,11 +5,11 @@ import Image from "next/image";
 import { useState } from "react";
 
 const navigation = [
+  { label: "Dashboard", href: "/haushalts-dashboard" },
   { label: "Wohnen", href: "/wohnen" },
   { label: "Energie", href: "/energie" },
   { label: "Verbrauch", href: "/verbrauch" },
   { label: "Pflege", href: "/pflege" },
-  { label: "UVI Center", href: "/uvi" },
   { label: "Knowledge Center", href: "/knowledge-center" },
 ];
 
@@ -34,21 +34,26 @@ export default function Header() {
           />
         </Link>
 
-        <button
-          type="button"
-          className="inline-flex size-11 items-center justify-center rounded-xl border border-slate-200 text-slate-800 transition hover:bg-slate-50 lg:hidden"
-          aria-label={menuOpen ? "Menü schließen" : "Menü öffnen"}
-          aria-expanded={menuOpen}
-          aria-controls="main-navigation"
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          <span className="sr-only">{menuOpen ? "Schließen" : "Menü"}</span>
-          <span className="flex w-5 flex-col gap-1.5" aria-hidden="true">
-            <span className="h-0.5 w-full rounded bg-current" />
-            <span className="h-0.5 w-full rounded bg-current" />
-            <span className="h-0.5 w-full rounded bg-current" />
-          </span>
-        </button>
+        <div className="flex items-center gap-2 lg:hidden">
+          <Link href="/haushalts-dashboard" onClick={() => setMenuOpen(false)} className="rounded-lg bg-blue-800 px-3 py-2 text-sm font-bold text-white hover:bg-blue-900">
+            Dashboard
+          </Link>
+          <button
+            type="button"
+            className="inline-flex size-11 items-center justify-center rounded-xl border border-slate-200 text-slate-800 transition hover:bg-slate-50 lg:hidden"
+            aria-label={menuOpen ? "Menü schließen" : "Menü öffnen"}
+            aria-expanded={menuOpen}
+            aria-controls="main-navigation"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <span className="sr-only">{menuOpen ? "Schließen" : "Menü"}</span>
+            <span className="flex w-5 flex-col gap-1.5" aria-hidden="true">
+              <span className="h-0.5 w-full rounded bg-current" />
+              <span className="h-0.5 w-full rounded bg-current" />
+              <span className="h-0.5 w-full rounded bg-current" />
+            </span>
+          </button>
+        </div>
 
         <nav
           id="main-navigation"
@@ -60,7 +65,9 @@ export default function Header() {
               key={label}
               href={href}
               onClick={() => setMenuOpen(false)}
-              className="rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-blue-50 hover:text-blue-800 lg:px-0 lg:py-1 lg:hover:bg-transparent"
+              className={href === "/haushalts-dashboard"
+                ? "rounded-lg bg-blue-800 px-3 py-2 text-sm font-bold text-white transition hover:bg-blue-900"
+                : "rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-blue-50 hover:text-blue-800 lg:px-0 lg:py-1 lg:hover:bg-transparent"}
             >
               {label}
             </Link>

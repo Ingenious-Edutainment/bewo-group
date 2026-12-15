@@ -8,11 +8,11 @@ test("inventory records existing placeholder coverage and prepared placements", 
   assert.equal(adsInventory.auditedRouteCount, 50);
   assert.equal(adsInventory.pagesWithoutActiveAds.length, 50);
   assert.equal(adsInventory.pagesWithActiveAds.length, 0);
-  assert.equal(adsInventory.pagesWithPreparedPlacements.length, 24);
-  assert.equal(adsInventory.pagesWithoutPreparedPlacements.length, 26);
+  assert.equal(adsInventory.pagesWithPreparedPlacements.length, 23);
+  assert.equal(adsInventory.pagesWithoutPreparedPlacements.length, 27);
   assert.equal(adsInventory.legacyPlaceholderInstancesBeforeSprint, 23);
   assert.equal(adsInventory.newPreparedPlacements, 6);
-  assert.equal(adsInventory.preparedPlacementInstanceCount, 29);
+  assert.equal(adsInventory.preparedPlacementInstanceCount, 28);
 });
 
 test("slots remain inactive until real slot IDs and consent are configured", () => {

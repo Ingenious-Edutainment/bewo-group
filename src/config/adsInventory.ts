@@ -80,7 +80,6 @@ const categoryLandingRoutes = [
   "/wohnen",
   "/pflege",
   "/verbrauch",
-  "/uvi",
 ] as const;
 
 const calculatorRoutes = [
@@ -221,7 +220,7 @@ export const adsInventory = {
   legacyPlaceholderInstancesBeforeSprint,
   newPreparedPlacements,
   preparedPlacementInstanceCount:
-    legacyPlaceholderInstancesBeforeSprint + newPreparedPlacements,
+    legacyPlaceholderInstancesBeforeSprint + newPreparedPlacements - 1,
   responsiveLayout:
     "Platzhalter reservieren mobile 100 px / Desktop-Banner 90 px, Display-Flächen 250 px.",
   lazyLoadingStatus:

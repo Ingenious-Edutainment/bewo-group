@@ -1,6 +1,7 @@
 import CategoryCard from "../components/ui/CategoryCard";
 import Image from "next/image";
 import AdPlaceholder from "../components/advertising/AdPlaceholder";
+import Link from "next/link";
 
 const categories = [
   {
@@ -38,7 +39,7 @@ const categories = [
     id: "uvi-center",
     href: "/uvi",
     icon: "📈",
-    title: "UVI Center",
+    title: "UVI Hub",
     description: "Verbrauch verstehen statt nur bezahlen.",
   },
 ];
@@ -65,9 +66,18 @@ export default function Home() {
               </div>
               <h1 className="sr-only">BEWO Group – Bewusstes Wohnen mit Bedacht</h1>
               <p className="mt-6 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">
-                Deutschlands kostenlose Informations- und Rechnerplattform für
-                Wohnen, Energie, Verbrauch und Pflege.
+                Ihre Haushaltsanalyse-Plattform für Wohnen, Energie, Verbrauch und Pflege.
+                Entdecken Sie Ihren UVI, interne Benchmark-Einordnungen, Empfehlungen und
+                vereinfachte Szenarien an einem Ort.
               </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link href="/haushalts-dashboard" className="inline-flex min-h-12 items-center rounded-xl bg-green-700 px-5 py-3 text-sm font-bold text-white hover:bg-green-800">
+                  Haushalts-Dashboard starten
+                </Link>
+                <Link href="/knowledge-center" className="inline-flex min-h-12 items-center rounded-xl border border-white/60 px-5 py-3 text-sm font-bold text-white hover:bg-white/10">
+                  Knowledge Center
+                </Link>
+              </div>
             </div>
           </div>
       </section>

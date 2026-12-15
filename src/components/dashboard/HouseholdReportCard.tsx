@@ -19,6 +19,7 @@ import { OpportunityAssessmentDetails } from "./HouseholdOpportunityCard";
 import { ScenarioLabReportDetails } from "./ScenarioLabCard";
 import { generateScenario, type ScenarioLabContext, type ScenarioType } from "../../utils/scenarioLabEngine";
 import { HouseholdWorkspaceReportDetails } from "./HouseholdWorkspaceCard";
+import PlatformStructure from "./PlatformStructure";
 
 const currency = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" });
 const number = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 2 });
@@ -237,6 +238,10 @@ export default function HouseholdReportCard({
           <section aria-labelledby="report-household-workspace">
             <h3 id="report-household-workspace" className="text-lg font-bold">21. Household Workspace</h3>
             <HouseholdWorkspaceReportDetails overview={data.workspace} />
+          </section>
+          <section aria-labelledby="report-platform-structure">
+            <h3 id="report-platform-structure" className="text-lg font-bold">22. Plattformstruktur</h3>
+            <PlatformStructure />
           </section>
           <p className="border-t border-slate-200 pt-4 text-xs leading-5 text-slate-600">
             Die Bewertung nutzt vereinfachte interne Schwellen und ist kein regionaler oder wissenschaftlicher Vergleich. Szenarien und Einsparungen sind hypothetisch, nicht garantiert; Wasserfixkosten lassen sich möglicherweise nicht senken. Der Bericht wird nicht gespeichert.

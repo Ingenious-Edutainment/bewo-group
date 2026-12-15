@@ -43,6 +43,7 @@ import HouseholdBenchmarkCard from "./HouseholdBenchmarkCard";
 import HouseholdOpportunityCard from "./HouseholdOpportunityCard";
 import ScenarioLabCard from "./ScenarioLabCard";
 import HouseholdWorkspaceCard from "./HouseholdWorkspaceCard";
+import PlatformStructure from "./PlatformStructure";
 import AdPlaceholder from "../advertising/AdPlaceholder";
 import SmartMeterRoadmapCard from "./SmartMeterRoadmapCard";
 import HouseholdTimelineCard from "./HouseholdTimelineCard";
@@ -393,6 +394,12 @@ export default function HouseholdDashboard() {
                 Erfassen Sie Wohn-, Energie- und Wasserkosten zentral und
                 erhalten Sie eine übersichtliche Einschätzung Ihres Haushalts.
               </p>
+              <p className="mt-4 max-w-3xl text-sm leading-6 text-blue-100">
+                Der BEWO Universal Value Index (UVI) bildet eine Grundlage weiterer
+                Bewertungen und Empfehlungen. Diese berücksichtigen zusätzlich eigene
+                Faktoren und gemeinsame Eingaben.
+              </p>
+              <a href="/uvi" className="mt-3 inline-block font-semibold text-white underline underline-offset-4">Mehr über den UVI</a>
             </div>
             <button
               type="button"
@@ -408,6 +415,10 @@ export default function HouseholdDashboard() {
       </section>
 
       <section id="household-dashboard-content" className="px-5 py-10 sm:px-8 sm:py-14">
+        <section aria-labelledby="platform-structure-title" className="mx-auto mb-8 max-w-7xl rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+          <h2 id="platform-structure-title" className="text-2xl font-extrabold tracking-tight text-slate-950">Plattformstruktur</h2>
+          <PlatformStructure />
+        </section>
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 xl:grid-cols-[0.9fr_1.1fr]">
           <section className="min-w-0 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
             <div>

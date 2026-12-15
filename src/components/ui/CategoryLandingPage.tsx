@@ -1,4 +1,5 @@
 import AdPlaceholder from "../advertising/AdPlaceholder";
+import Link from "next/link";
 
 type CategoryLandingPageProps = {
   title: string;
@@ -147,6 +148,16 @@ export default function CategoryLandingPage({
           </section>
         </>
       )}
+      <section className="bg-slate-50 px-5 py-14 sm:px-8 sm:py-20">
+        <div className="mx-auto max-w-7xl rounded-3xl border border-blue-200 bg-white p-6 shadow-sm sm:p-8">
+          <h2 className="text-2xl font-extrabold tracking-tight text-slate-950">Persönliche Haushaltsanalyse</h2>
+          <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-700">
+            Erhalten Sie Ihren UVI, eine Einordnung anhand interner Benchmark-Klassen,
+            Strategieempfehlungen und vereinfachte Szenarioanalysen.
+          </p>
+          <Link href="/haushalts-dashboard" className="mt-5 inline-flex min-h-12 items-center rounded-xl bg-blue-800 px-5 py-3 text-sm font-bold text-white hover:bg-blue-900">Zum Dashboard</Link>
+        </div>
+      </section>
     </main>
   );
 }

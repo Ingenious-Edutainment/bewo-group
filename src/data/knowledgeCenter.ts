@@ -11,9 +11,9 @@ export const knowledgeAreas: KnowledgeArea[] = [
   {
     id: "bewo-grundlagen",
     title: "BEWO Grundlagen",
-    description: "BEWO steht für Bewusstes Wohnen. Die Plattform bietet Informationen und lokale Rechenhilfen für Wohnen, Energie, Verbrauch und Pflege.",
+    description: "BEWO steht für Bewusstes Wohnen. Die Haushaltsanalyse-Plattform verbindet Informationen und lokale Rechenhilfen für Wohnen, Energie, Verbrauch und Pflege.",
     questions: [
-      { question: "Was ist BEWO?", answer: "BEWO Group steht für Bewusstes Wohnen und bietet Informationen und Rechner zur Orientierung im Haushalt." },
+      { question: "Was ist BEWO?", answer: "BEWO Group steht für Bewusstes Wohnen und verbindet Haushaltsanalyse, Informationen und Rechner zur Orientierung." },
       { question: "Wozu dienen die Bewertungen?", answer: "Sie helfen, eingegebene Haushaltswerte anhand vereinfachter interner Regeln einzuordnen und mögliche Ansatzpunkte zu erkennen." },
       { question: "Ersetzen die Ergebnisse eine Beratung?", answer: "Nein. BEWO liefert keine Finanzberatung und ersetzt keine professionelle Energieberatung oder individuelle fachliche Prüfung." },
       { question: "Sind die Bewertungen wissenschaftlich oder amtlich?", answer: "Nein. Es sind vereinfachte interne Modelle, keine amtlichen oder wissenschaftlich validierten Kennzahlen." },
@@ -25,7 +25,6 @@ export const knowledgeAreas: KnowledgeArea[] = [
     title: "UVI Score",
     description: "Der UVI ist eine vereinfachte Einordnung von Haushaltskosten. Er kann auffällige Kostenkennzahlen zeigen, ist aber keine offizielle Effizienz- oder Belastungsmessung.",
     questions: [
-      { question: "Was ist der UVI?", answer: "Der BEWO UVI ordnet ausgewählte Wohn- und Haushaltskosten auf einer Skala von 0 bis 100 ein. Höhere Werte sind im Modell günstiger." },
       { question: "Wie wird der UVI berechnet?", answer: "Fünf gleich gewichtete Kriterien erhalten anhand interner Schwellen jeweils 0, 50 oder 100 Punkte: Wohnkosten pro m², Gesamtkosten pro Person, Energie- und Wasserkostenanteil sowie monatliche Gesamtkosten. Der Mittelwert wird gerundet." },
       { question: "Was bedeutet Klasse A?", answer: "Klasse A entspricht 80 bis 100 Punkten und bezeichnet im BEWO-Modell eine vergleichsweise günstige Einordnung der gewählten Kriterien." },
       { question: "Was bedeutet Klasse E?", answer: "Klasse E entspricht 0 bis 34 Punkten. Die bewerteten Kennzahlen liegen im Modell überwiegend in ungünstigen Bereichen und sollten geprüft werden." },
@@ -33,6 +32,18 @@ export const knowledgeAreas: KnowledgeArea[] = [
       { question: "Warum verändert sich mein UVI?", answer: "Ändern sich Eingaben wie Fläche, Personenzahl oder Kosten, können Kennzahlen andere Schwellen erreichen. Kostenanteile ändern sich auch, wenn sich andere Kosten ändern." },
       { question: "Ist der UVI eine offizielle Kennzahl?", answer: "Nein. Der UVI ist eine interne Orientierung von BEWO und kein amtlicher, regionaler oder wissenschaftlicher Vergleich." },
       { question: "Welche weiteren UVI-Klassen gibt es?", answer: "Klasse B beginnt bei 65, C bei 50 und D bei 35 Punkten. Die Grenzen sind interne Modellannahmen." },
+    ],
+  },
+  {
+    id: "bewo-dashboard",
+    title: "BEWO Dashboard",
+    description: "Das Dashboard bündelt Ihre Eingaben und vorhandene BEWO Auswertungen zu einer persönlichen Haushaltsanalyse.",
+    questions: [
+      { question: "Was ist das Dashboard?", answer: "Das Dashboard führt Wohn-, Energie- und Wassereingaben sowie darauf basierende Bewertungen und Empfehlungen an einem Ort zusammen." },
+      { question: "Was ist der UVI?", answer: "Der BEWO UVI ordnet ausgewählte Wohn- und Haushaltskosten auf einer Skala von 0 bis 100 ein. Höhere Werte sind im Modell günstiger." },
+      { question: "Warum werden mehrere Werte kombiniert?", answer: "Mehrere Bewertungen beleuchten unterschiedliche Kosten-, Ressourcen- und Datenindikatoren. Ihre Eingaben und Modelle überschneiden sich teilweise." },
+      { question: "Wie hängen die Bewertungen zusammen?", answer: "Der UVI fließt in Health, Risk und Sustainability ein; weitere Module verwenden diese und zusätzliche Faktoren. Die Übersicht ist keine rein lineare Berechnungskette." },
+      { question: "Warum reicht ein einzelner Rechner nicht aus?", answer: "Ein einzelner Rechner beantwortet meist eine Teilfrage. Das Dashboard bündelt mehrere Perspektiven und vereinfacht deren gemeinsame Betrachtung, ohne eine individuelle Beratung zu ersetzen." },
     ],
   },
   {

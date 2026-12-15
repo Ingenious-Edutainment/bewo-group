@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.bewo-group.de"),
   title: "BEWO Group | Bewusstes Wohnen mit Bedacht",
   description:
-    "Kostenlose Informationen, Rechner und Hilfestellungen für Wohnen, Energie, Verbrauch und Pflege.",
+    "Haushaltsanalyse, Informationen und Rechner für Wohnen, Energie, Verbrauch und Pflege.",
   openGraph: {
     title: "BEWO Group",
     description: "Bewusstes Wohnen mit Bedacht",
