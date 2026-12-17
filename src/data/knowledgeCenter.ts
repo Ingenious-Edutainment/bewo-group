@@ -3,9 +3,85 @@ import type { FAQItem } from "../components/seo/FAQSection";
 type KnowledgeArea = {
   id: string;
   title: string;
+  subtitle?: string;
   description: string;
   questions: FAQItem[];
+  cta?: {
+    label: string;
+    href: string;
+  };
 };
+
+export const uviQuestions: FAQItem[] = [
+  {
+    question: "Was bedeutet uVi?",
+    answer: "uVi steht für unterjährige Verbrauchsinformation. Nach § 6a HeizkostenV sind damit regelmäßige Informationen zum Heiz- und Warmwasserverbrauch gemeint, wenn fernablesbare Verbrauchserfassung installiert ist.",
+  },
+  {
+    question: "Was ändert sich ab 2027?",
+    answer: "Die Nachrüstfrist für viele ältere, nicht fernablesbare Geräte endet grundsätzlich am 31. Dezember 2026. Werden die Geräte fernablesbar, greift die monatliche Informationspflicht nach § 6a HeizkostenV, soweit keine einschlägige Ausnahme gilt. Das bedeutet nicht, dass ausnahmslos alle Vermieter betroffen sind.",
+  },
+  {
+    question: "Seit wann gibt es die monatliche Verbrauchsinformation?",
+    answer: "Seit dem 1. Januar 2022 müssen monatliche Verbrauchsinformationen mitgeteilt werden, wenn fernablesbare Ausstattungen zur Verbrauchserfassung installiert sind. Für frühere Abrechnungszeiträume galten gestufte Informationsintervalle.",
+  },
+  {
+    question: "Welche Vermieter sind betroffen?",
+    answer: "Die HeizkostenV betrifft insbesondere die Verteilung von Kosten zentraler Heizungs- und Warmwasserversorgung auf Nutzer. Nach § 6a ist die monatliche uVi an fernablesbare Verbrauchserfassung geknüpft. Die genaue Zuständigkeit hängt unter anderem von Gebäudeversorgung, Vertrags- und Eigentumsverhältnis sowie möglichen Ausnahmen ab.",
+  },
+  {
+    question: "Welche Gebäude können ausgenommen sein?",
+    answer: "§ 5 HeizkostenV sieht für bestimmte Nachrüstfälle Ausnahmen vor, wenn die Umrüstung technisch unmöglich wäre oder einen unangemessenen Aufwand beziehungsweise eine unbillige Härte verursachen würde. § 11 enthält weitere Ausnahmen zu bestimmten Pflichten der HeizkostenV. Ob eine Ausnahme im konkreten Fall greift, muss anhand der genauen Umstände geprüft werden.",
+  },
+  {
+    question: "Welche Daten müssen monatlich bereitgestellt werden?",
+    answer: "§ 6a Absatz 2 nennt den Verbrauch des letzten Monats in Kilowattstunden, den Vergleich mit dem Vormonat und – soweit erhoben – mit dem entsprechenden Vorjahresmonat desselben Nutzers sowie den Vergleich mit einem normierten oder durch Vergleichstests ermittelten Durchschnittsnutzer derselben Nutzerkategorie.",
+  },
+  {
+    question: "Was bedeutet fernablesbar?",
+    answer: "Nach § 5 HeizkostenV ist eine Ausstattung fernablesbar, wenn sie ohne Zugang zu einzelnen Nutzeinheiten abgelesen werden kann. Welche Technik dafür eingesetzt wird, hängt vom Messgerät und der Infrastruktur ab.",
+  },
+  {
+    question: "Welche Messgeräte werden benötigt?",
+    answer: "Für Wärme kommen je nach Heizsystem Wärmezähler oder Heizkostenverteiler in Betracht; Warmwasser wird mit Warmwasserzählern erfasst. Die Geräte müssen für das jeweilige System geeignet sein. Die HeizkostenV macht nicht ein einzelnes bestimmtes Fabrikat zur Pflicht.",
+  },
+  {
+    question: "Ist ein Smart Meter zwingend notwendig?",
+    answer: "Nicht automatisch. Seit dem 1. Dezember 2022 neu installierte fernablesbare Ausstattungen müssen grundsätzlich sicher an ein Smart-Meter-Gateway angebunden werden können; das ist nicht gleichbedeutend damit, dass in jedem Gebäude bereits ein Gateway installiert oder ein Strom-Smart-Meter vorhanden sein muss. § 5 enthält außerdem eine Ausnahme für bestimmte einzelne Ersatz- oder Ergänzungsgeräte in nicht fernablesbaren Gesamtsystemen.",
+  },
+  {
+    question: "Wie werden die Verbrauchsdaten übertragen?",
+    answer: "Mögliche Verfahren sind etwa Walk-by- oder Drive-by-Auslesung sowie Übertragung über Gateways. Ob Daten tatsächlich übertragen werden können, hängt von Geräten, Schnittstellen, Berechtigungen und dem beauftragten Messdienstleister ab. Eine automatische Datenanbindung wird hier nicht angeboten.",
+  },
+  {
+    question: "Kann die Information digital erfolgen?",
+    answer: "Die dena/KEDi nennt kurze digitale oder gedruckte Berichte als mögliche Bereitstellungsform. § 6a HeizkostenV verlangt, dass die Informationen den Nutzern mitgeteilt werden; ein bloß vorhandener Portalzugang erfüllt die Pflicht nicht automatisch. Der konkrete Bereitstellungsweg muss im Einzelfall geprüft werden.",
+  },
+  {
+    question: "Welche Rolle spielen Messdienstleister?",
+    answer: "Eigentümer können externe Dienstleister mit Messung, Abrechnung oder Bereitstellung beauftragen. § 6b HeizkostenV erlaubt einem beauftragten Dritten die erforderliche Verarbeitung der Verbrauchsdaten. Bei bestimmten Wärmelieferungen, in denen der Lieferer direkt mit Nutzern abrechnet, weist § 1 Absatz 3 die Rechte und Pflichten des Gebäudeeigentümers dem Lieferer zu.",
+  },
+  {
+    question: "Was passiert bei fehlender uVi?",
+    answer: "§ 12 HeizkostenV sieht unter den dort genannten Voraussetzungen ein Kürzungsrecht von 3 Prozent vor, wenn erforderliche fernablesbare Ausstattung nicht installiert oder die Information nach § 6a nicht beziehungsweise nicht vollständig mitgeteilt wird. Das Recht gilt nicht automatisch in jedem Fall; § 12 enthält auch eine Regelung für das Verhältnis eines Wohnungseigentümers zur Gemeinschaft.",
+  },
+  {
+    question: "Welche Datenschutzvorgaben gelten?",
+    answer: "Nach § 6b HeizkostenV dürfen Daten aus fernablesbarer Verbrauchserfassung nur durch den Gebäudeeigentümer oder einen beauftragten Dritten und nur verarbeitet werden, soweit dies für die verbrauchsabhängige Kostenverteilung, Abrechnung oder Informationspflichten erforderlich ist. Zugriffe und Datenübermittlungen müssen entsprechend geschützt werden.",
+  },
+  {
+    question: "Ersetzt die uVi die jährliche Heizkostenabrechnung?",
+    answer: "Nein. Die unterjährige Verbrauchsinformation ergänzt die Abrechnung. § 6a Absatz 4 stellt ausdrücklich klar, dass die Pflichten zur jährlichen Abrechnung nach § 556 Absatz 3 BGB unberührt bleiben.",
+  },
+  {
+    question: "Können Verbraucher ihre Daten selbst auswerten?",
+    answer: "Nutzer können mitgeteilte Werte nachvollziehen und beispielsweise mit früheren Zeiträumen vergleichen. Die gesetzliche uVi muss die vorgeschriebenen Vergleiche enthalten; zusätzliche Analysen, Prognosen oder individuelle Einsparversprechen sind damit nicht automatisch verbunden.",
+  },
+  {
+    question: "Was unterscheidet uVi vom BEWO Universal Value Index (UVI)?",
+    answer: "uVi bedeutet unterjährige Verbrauchsinformation und bezeichnet Informationen nach der Heizkostenverordnung. Der BEWO Universal Value Index (UVI) ist dagegen ein eigenes internes Bewertungsmodell für ausgewählte Haushaltskosten. Er ist nicht gesetzlich vorgeschrieben und ersetzt keine uVi.",
+  },
+];
 
 export const knowledgeAreas: KnowledgeArea[] = [
   {
@@ -187,6 +263,17 @@ export const knowledgeAreas: KnowledgeArea[] = [
       { question: "Werden neue Bewertungen berechnet?", answer: "Nein. Der Household Workspace fasst bestehende Bewertungen zusammen. Es werden keine zusätzlichen Scores berechnet." },
       { question: "Wie hilft mir der Workspace?", answer: "Snapshot, Highlights und vorhandene Empfehlungen helfen, den aktuellen Stand und mögliche nächste Prüfschritte an einem Ort zu überblicken." },
     ],
+  },
+  {
+    id: "uvi-2027",
+    title: "uVi 2027",
+    subtitle: "Unterjährige Verbrauchsinformation",
+    description: "Alles Wichtige zu gesetzlichen Vorgaben, monatlichen Verbrauchsinformationen, Fernablesbarkeit und Verbrauchstransparenz.",
+    questions: uviQuestions,
+    cta: {
+      label: "Mehr über uVi erfahren",
+      href: "/wissen/unterjaehrige-verbrauchsinformation",
+    },
   },
   {
     id: "partnernetzwerk",

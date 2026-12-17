@@ -9,6 +9,7 @@ const publicRoutes = [
   "/pflege",
   "/uvi",
   "/knowledge-center",
+  "/wissen/unterjaehrige-verbrauchsinformation",
   "/partnernetzwerk",
   "/kontakt",
   "/impressum",
@@ -28,6 +29,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return publicRoutes.map((route) => ({
     url: route === "/partnernetzwerk"
       ? "https://bewo-group.com/partnernetzwerk"
-      : new URL(route, siteUrl).toString(),
+      : route === "/wissen/unterjaehrige-verbrauchsinformation"
+        ? "https://bewo-group.com/wissen/unterjaehrige-verbrauchsinformation"
+        : new URL(route, siteUrl).toString(),
   }));
 }

@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 
 const { knowledgeAreas } = await import("../src/data/knowledgeCenter.ts");
 
-test("knowledge center has sixteen unique topics and at least forty unique questions", () => {
-  assert.equal(knowledgeAreas.length, 16);
+test("knowledge center has seventeen unique topics and at least forty unique questions", () => {
+  assert.equal(knowledgeAreas.length, 17);
   assert.equal(new Set(knowledgeAreas.map((area) => area.id)).size, knowledgeAreas.length);
   const questions = knowledgeAreas.flatMap((area) => area.questions);
   assert.ok(questions.length >= 40);
@@ -44,4 +44,51 @@ test("required questions and important limitations are documented", () => {
   const partners = knowledgeAreas.find((area) => area.id === "partnernetzwerk");
   assert.ok(partners);
   assert.match(partners.description, /Transparenz.*Wissensvermittlung.*fundierte Entscheidungen/);
+  const uvi = knowledgeAreas.find((area) => area.id === "uvi-2027");
+  assert.ok(uvi);
+  assert.equal(uvi.subtitle, "Unterjährige Verbrauchsinformation");
+  assert.equal(uvi.cta.href, "/wissen/unterjaehrige-verbrauchsinformation");
+  assert.equal(uvi.questions.length, 17);
+});
+
+test("uVi FAQ covers the requested topics without confusing the BEWO UVI", () => {
+  const uvi = knowledgeAreas.find((area) => area.id === "uvi-2027");
+  assert.ok(uvi);
+  assert.deepEqual(
+    uvi.questions.map((item) => item.question),
+    [
+      "Was bedeutet uVi?",
+      "Was ändert sich ab 2027?",
+      "Seit wann gibt es die monatliche Verbrauchsinformation?",
+      "Welche Vermieter sind betroffen?",
+      "Welche Gebäude können ausgenommen sein?",
+      "Welche Daten müssen monatlich bereitgestellt werden?",
+      "Was bedeutet fernablesbar?",
+      "Welche Messgeräte werden benötigt?",
+      "Ist ein Smart Meter zwingend notwendig?",
+      "Wie werden die Verbrauchsdaten übertragen?",
+      "Kann die Information digital erfolgen?",
+      "Welche Rolle spielen Messdienstleister?",
+      "Was passiert bei fehlender uVi?",
+      "Welche Datenschutzvorgaben gelten?",
+      "Ersetzt die uVi die jährliche Heizkostenabrechnung?",
+      "Können Verbraucher ihre Daten selbst auswerten?",
+      "Was unterscheidet uVi vom BEWO Universal Value Index (UVI)?",
+    ],
+  );
+  const distinction = uvi.questions.at(-1).answer;
+  assert.match(distinction, /uVi bedeutet unterjährige Verbrauchsinformation/);
+  assert.match(distinction, /BEWO Universal Value Index \(UVI\)/);
+  assert.match(distinction, /nicht gesetzlich vorgeschrieben/);
+});
+
+test("sitemap preserves Partnernetzwerk and includes the uVi canonical route", async () => {
+  const { default: sitemap } = await import("../src/app/sitemap.ts");
+  const urls = sitemap().map(({ url }) => url);
+  assert.ok(urls.includes("https://bewo-group.com/partnernetzwerk"));
+  assert.ok(
+    urls.includes(
+      "https://bewo-group.com/wissen/unterjaehrige-verbrauchsinformation",
+    ),
+  );
 });

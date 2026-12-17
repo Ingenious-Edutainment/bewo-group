@@ -48,7 +48,13 @@ export default function KnowledgeCenterPage() {
           <Fragment key={area.id}>
             <section id={area.id} aria-labelledby={`${area.id}-title`} className="min-w-0 scroll-mt-32 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
               <h2 id={`${area.id}-title`} className="text-2xl font-extrabold text-slate-950">{area.title}</h2>
+              {area.subtitle && <p className="mt-1 text-sm font-semibold text-blue-800">{area.subtitle}</p>}
               <p className="mt-3 max-w-4xl text-sm leading-7 text-slate-600">{area.description}</p>
+              {area.cta && (
+                <Link href={area.cta.href} className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-blue-800 px-4 py-2 text-sm font-bold text-white hover:bg-blue-900">
+                  {area.cta.label}
+                </Link>
+              )}
               <div className="mt-5 divide-y divide-slate-200 border-y border-slate-200">
                 {area.questions.map((item) => (
                   <details key={item.question} className="group py-4">
