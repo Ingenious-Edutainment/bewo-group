@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 
 const { knowledgeAreas } = await import("../src/data/knowledgeCenter.ts");
 
-test("knowledge center has fifteen unique topics and at least forty unique questions", () => {
-  assert.equal(knowledgeAreas.length, 15);
+test("knowledge center has sixteen unique topics and at least forty unique questions", () => {
+  assert.equal(knowledgeAreas.length, 16);
   assert.equal(new Set(knowledgeAreas.map((area) => area.id)).size, knowledgeAreas.length);
   const questions = knowledgeAreas.flatMap((area) => area.questions);
   assert.ok(questions.length >= 40);
@@ -41,4 +41,7 @@ test("required questions and important limitations are documented", () => {
   for (const question of ["Was ist das Dashboard?", "Was ist der UVI?", "Warum werden mehrere Werte kombiniert?", "Wie hängen die Bewertungen zusammen?", "Warum reicht ein einzelner Rechner nicht aus?"]) {
     assert.ok(dashboard.questions.some((item) => item.question === question), question);
   }
+  const partners = knowledgeAreas.find((area) => area.id === "partnernetzwerk");
+  assert.ok(partners);
+  assert.match(partners.description, /Transparenz.*Wissensvermittlung.*fundierte Entscheidungen/);
 });

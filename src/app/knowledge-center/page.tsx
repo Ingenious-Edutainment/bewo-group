@@ -26,6 +26,16 @@ export default function KnowledgeCenterPage() {
         </p>
         <Link href="/haushalts-dashboard" className="mt-6 inline-block font-bold text-blue-700 underline underline-offset-4">Zum Haushalts-Dashboard</Link>
       </div>
+      <aside className="mt-8 rounded-2xl border border-blue-200 bg-white p-5 shadow-sm sm:p-6">
+        <h2 className="text-xl font-extrabold text-slate-950">Partnernetzwerk</h2>
+        <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-700">
+          Entdecken Sie digitale Projekte und Plattformen, die unsere Werte rund
+          um Transparenz, Wissensvermittlung und fundierte Entscheidungen teilen.
+        </p>
+        <Link href="/partnernetzwerk" className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-blue-800 px-4 py-2 text-sm font-bold text-white hover:bg-blue-900">
+          Zum Partnernetzwerk
+        </Link>
+      </aside>
       <AdPlaceholder slotName="knowledge-top-banner" className="mt-8" />
       <nav aria-label="Wissensbereiche" className="mt-10 rounded-2xl bg-slate-50 p-5">
         <h2 className="font-bold text-slate-950">Wissensbereiche</h2>

@@ -9,6 +9,7 @@ const publicRoutes = [
   "/pflege",
   "/uvi",
   "/knowledge-center",
+  "/partnernetzwerk",
   "/kontakt",
   "/impressum",
   "/datenschutz",
@@ -25,6 +26,8 @@ const publicRoutes = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return publicRoutes.map((route) => ({
-    url: new URL(route, siteUrl).toString(),
+    url: route === "/partnernetzwerk"
+      ? "https://bewo-group.com/partnernetzwerk"
+      : new URL(route, siteUrl).toString(),
   }));
 }

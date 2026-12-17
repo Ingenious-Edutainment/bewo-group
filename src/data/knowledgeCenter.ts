@@ -188,4 +188,13 @@ export const knowledgeAreas: KnowledgeArea[] = [
       { question: "Wie hilft mir der Workspace?", answer: "Snapshot, Highlights und vorhandene Empfehlungen helfen, den aktuellen Stand und mögliche nächste Prüfschritte an einem Ort zu überblicken." },
     ],
   },
+  {
+    id: "partnernetzwerk",
+    title: "Partnernetzwerk",
+    description: "Entdecken Sie digitale Projekte und Plattformen, die unsere Werte rund um Transparenz, Wissensvermittlung und fundierte Entscheidungen teilen.",
+    questions: [
+      { question: "Was ist das BEWO Partnernetzwerk?", answer: "Es stellt ausgewählte digitale Projekte vor, die gemeinsame Werte wie Transparenz, Wissensvermittlung und verständliche Analysen teilen." },
+      { question: "Bedeutet die Vorstellung eine Zertifizierung oder Garantie?", answer: "Nein. Eine Vorstellung im Partnernetzwerk ist keine unabhängige Zertifizierung, Sicherheitsgarantie oder Garantie für die Leistungen eines Partners." },
+    ],
+  },
 ];

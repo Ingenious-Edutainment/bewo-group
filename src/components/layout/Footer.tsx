@@ -36,6 +36,9 @@ export default function Footer() {
             aria-label="Rechtliche Informationen"
             className="flex flex-wrap gap-x-5 gap-y-2 text-sm md:justify-end"
           >
+            <Link className="transition hover:text-white" href="/partnernetzwerk">
+              Partner
+            </Link>
             <Link className="transition hover:text-white" href="/kontakt">
               Kontakt
             </Link>
