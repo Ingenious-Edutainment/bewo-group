@@ -7,7 +7,7 @@ import AdPlaceholder from "../../components/advertising/AdPlaceholder";
 
 export const metadata: Metadata = {
   title: "Knowledge Center | BEWO Group",
-  description: "Antworten zu BEWO, UVI, Haushaltsbewertungen, Strategie und Smart-Meter-Vorbereitung.",
+  description: "Antworten zum BEWO Universal Value Index (UVI), zur unterjährigen Verbrauchsinformation (uVi), Haushaltsbewertungen, Strategie und Smart-Meter-Vorbereitung.",
   alternates: { canonical: "/knowledge-center" },
 };
 

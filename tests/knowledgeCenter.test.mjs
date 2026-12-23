@@ -46,9 +46,13 @@ test("required questions and important limitations are documented", () => {
   assert.match(partners.description, /Transparenz.*Wissensvermittlung.*fundierte Entscheidungen/);
   const uvi = knowledgeAreas.find((area) => area.id === "uvi-2027");
   assert.ok(uvi);
-  assert.equal(uvi.subtitle, "Unterjährige Verbrauchsinformation");
+  assert.equal(uvi.title, "Unterjährige Verbrauchsinformation (uVi)");
   assert.equal(uvi.cta.href, "/wissen/unterjaehrige-verbrauchsinformation");
   assert.equal(uvi.questions.length, 17);
+  const uviIndex = knowledgeAreas.findIndex((area) => area.id === "uvi");
+  assert.equal(knowledgeAreas[uviIndex].title, "BEWO Universal Value Index (UVI)");
+  assert.equal(knowledgeAreas[uviIndex + 1].id, "uvi-2027");
+  assert.match(knowledgeAreas[uviIndex].description, /gesetzlichen Begriff unterjährige Verbrauchsinformation \(uVi\)/);
 });
 
 test("uVi FAQ covers the requested topics without confusing the BEWO UVI", () => {

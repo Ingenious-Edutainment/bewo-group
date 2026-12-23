@@ -98,8 +98,8 @@ export const knowledgeAreas: KnowledgeArea[] = [
   },
   {
     id: "uvi",
-    title: "UVI Score",
-    description: "Der UVI ist eine vereinfachte Einordnung von Haushaltskosten. Er kann auffällige Kostenkennzahlen zeigen, ist aber keine offizielle Effizienz- oder Belastungsmessung.",
+    title: "BEWO Universal Value Index (UVI)",
+    description: "Der BEWO Universal Value Index (UVI) ist eine vereinfachte Einordnung von Haushaltskosten. Er kann auffällige Kostenkennzahlen zeigen, ist aber keine offizielle Effizienz- oder Belastungsmessung. Er ist vom gesetzlichen Begriff unterjährige Verbrauchsinformation (uVi) zu unterscheiden; beide Bereiche verfolgen unterschiedliche Ziele und ergänzen sich.",
     questions: [
       { question: "Wie wird der UVI berechnet?", answer: "Fünf gleich gewichtete Kriterien erhalten anhand interner Schwellen jeweils 0, 50 oder 100 Punkte: Wohnkosten pro m², Gesamtkosten pro Person, Energie- und Wasserkostenanteil sowie monatliche Gesamtkosten. Der Mittelwert wird gerundet." },
       { question: "Was bedeutet Klasse A?", answer: "Klasse A entspricht 80 bis 100 Punkten und bezeichnet im BEWO-Modell eine vergleichsweise günstige Einordnung der gewählten Kriterien." },
@@ -109,6 +109,17 @@ export const knowledgeAreas: KnowledgeArea[] = [
       { question: "Ist der UVI eine offizielle Kennzahl?", answer: "Nein. Der UVI ist eine interne Orientierung von BEWO und kein amtlicher, regionaler oder wissenschaftlicher Vergleich." },
       { question: "Welche weiteren UVI-Klassen gibt es?", answer: "Klasse B beginnt bei 65, C bei 50 und D bei 35 Punkten. Die Grenzen sind interne Modellannahmen." },
     ],
+  },
+  {
+    id: "uvi-2027",
+    title: "Unterjährige Verbrauchsinformation (uVi)",
+    subtitle: "uVi 2027 · Pflichten, Fristen und Verbrauchstransparenz",
+    description: "Alles Wichtige zu gesetzlichen Vorgaben, monatlichen Verbrauchsinformationen, Fernablesbarkeit und Verbrauchstransparenz.",
+    questions: uviQuestions,
+    cta: {
+      label: "Mehr über uVi erfahren",
+      href: "/wissen/unterjaehrige-verbrauchsinformation",
+    },
   },
   {
     id: "bewo-dashboard",
@@ -263,17 +274,6 @@ export const knowledgeAreas: KnowledgeArea[] = [
       { question: "Werden neue Bewertungen berechnet?", answer: "Nein. Der Household Workspace fasst bestehende Bewertungen zusammen. Es werden keine zusätzlichen Scores berechnet." },
       { question: "Wie hilft mir der Workspace?", answer: "Snapshot, Highlights und vorhandene Empfehlungen helfen, den aktuellen Stand und mögliche nächste Prüfschritte an einem Ort zu überblicken." },
     ],
-  },
-  {
-    id: "uvi-2027",
-    title: "uVi 2027",
-    subtitle: "Unterjährige Verbrauchsinformation",
-    description: "Alles Wichtige zu gesetzlichen Vorgaben, monatlichen Verbrauchsinformationen, Fernablesbarkeit und Verbrauchstransparenz.",
-    questions: uviQuestions,
-    cta: {
-      label: "Mehr über uVi erfahren",
-      href: "/wissen/unterjaehrige-verbrauchsinformation",
-    },
   },
   {
     id: "partnernetzwerk",

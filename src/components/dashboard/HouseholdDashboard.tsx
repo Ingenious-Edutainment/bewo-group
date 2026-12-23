@@ -92,6 +92,12 @@ const householdTools = [
     description:
       "Das interne BEWO-Modell Universal Value Index kennenlernen – nicht die gesetzliche uVi.",
   },
+  {
+    title: "Unterjährige Verbrauchsinformation (uVi)",
+    href: "/wissen/unterjaehrige-verbrauchsinformation",
+    description:
+      "Erfahren Sie, wie regelmäßige Informationen über Heiz- und Warmwasserverbräuche helfen, den eigenen Verbrauch besser einzuordnen. Die Seite informiert; eine automatische uVi-Funktion bietet das Dashboard nicht.",
+  },
 ];
 
 const currencyFormat = new Intl.NumberFormat("de-DE", {
@@ -460,7 +466,7 @@ export default function HouseholdDashboard() {
             id="household-tools-title"
             className="text-2xl font-extrabold tracking-tight text-slate-950"
           >
-            Haushaltsrechner und UVI Hub
+            Haushaltsrechner, UVI Hub und uVi-Informationen
           </h2>
           <p className="mt-2 max-w-4xl text-sm leading-6 text-slate-600">
             Nutzen Sie einzelne Rechner für gezielte Fragestellungen oder

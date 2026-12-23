@@ -24,6 +24,15 @@ export default function UviPage() {
           <p className="text-sm font-bold uppercase tracking-[0.16em] text-green-300">BEWO Group · Haushaltsanalyse</p>
           <h1 className="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl">BEWO UVI Hub</h1>
           <p className="mt-4 max-w-3xl text-lg leading-8 text-blue-100">Verstehen Sie, wie der Universal Value Index Ihre Haushaltsanalyse unterstützt.</p>
+          <p className="mt-4 max-w-3xl text-sm leading-6 text-blue-100">
+            Dieser BEWO UVI ist ein eigenes Bewertungsmodell und nicht die gesetzliche uVi.
+          </p>
+          <Link
+            href="/wissen/unterjaehrige-verbrauchsinformation"
+            className="mt-3 inline-block font-semibold text-white underline underline-offset-4"
+          >
+            Informationen zur unterjährigen Verbrauchsinformation (uVi)
+          </Link>
         </div>
       </section>
       <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-14">
