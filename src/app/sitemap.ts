@@ -8,6 +8,7 @@ const publicRoutes = [
   "/verbrauch",
   "/pflege",
   "/uvi",
+  "/haushalts-dashboard",
   "/knowledge-center",
   "/wissen/unterjaehrige-verbrauchsinformation",
   "/partnernetzwerk",

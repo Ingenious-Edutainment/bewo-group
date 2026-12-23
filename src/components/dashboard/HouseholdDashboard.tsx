@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import CalculatorInput from "../calculators/CalculatorInput";
 import CalculatorDisclaimer from "../calculators/CalculatorDisclaimer";
 import {
@@ -56,6 +57,42 @@ const energyOptions = [
   { value: "districtHeating", label: "Fernwärme" },
   { value: "heatPump", label: "Wärmepumpe" },
 ] satisfies { value: EnergyType; label: string }[];
+
+const householdTools = [
+  {
+    title: "Haushaltskostenrechner",
+    href: "/haushaltskostenrechner",
+    description:
+      "Miete, Strom, Heizung und Wasser als monatliche Haushaltskosten betrachten.",
+  },
+  {
+    title: "Heizkostenrechner",
+    href: "/heizkostenrechner",
+    description:
+      "Heizkosten anhand von Wohnfläche, Verbrauch und Energiepreis einschätzen.",
+  },
+  {
+    title: "Stromkostenrechner",
+    href: "/stromkostenrechner",
+    description: "Jährliche Stromkosten aus Verbrauch und Preis berechnen.",
+  },
+  {
+    title: "Wasserkostenrechner",
+    href: "/wasserkostenrechner",
+    description: "Wasserkosten anhand von Verbrauch und Preis einordnen.",
+  },
+  {
+    title: "Verbrauchsrechner",
+    href: "/verbrauchsrechner",
+    description: "Den durchschnittlichen Verbrauch pro Person berechnen.",
+  },
+  {
+    title: "BEWO UVI Hub",
+    href: "/uvi",
+    description:
+      "Das interne BEWO-Modell Universal Value Index kennenlernen – nicht die gesetzliche uVi.",
+  },
+];
 
 const currencyFormat = new Intl.NumberFormat("de-DE", {
   style: "currency",
@@ -415,6 +452,40 @@ export default function HouseholdDashboard() {
       </section>
 
       <section id="household-dashboard-content" className="px-5 py-10 sm:px-8 sm:py-14">
+        <nav
+          aria-labelledby="household-tools-title"
+          className="mx-auto mb-8 max-w-7xl rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
+        >
+          <h2
+            id="household-tools-title"
+            className="text-2xl font-extrabold tracking-tight text-slate-950"
+          >
+            Haushaltsrechner und UVI Hub
+          </h2>
+          <p className="mt-2 max-w-4xl text-sm leading-6 text-slate-600">
+            Nutzen Sie einzelne Rechner für gezielte Fragestellungen oder
+            erfassen Sie Ihre Angaben unten gemeinsam im Dashboard. Die Rechner
+            zeigen Schätzungen und Orientierungswerte, keine garantierten
+            Ergebnisse oder individuelle Beratung.
+          </p>
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            {householdTools.map(({ title, href, description }) => (
+              <li key={href}>
+                <Link
+                  href={href}
+                  className="group flex h-full min-h-28 flex-col rounded-2xl border border-slate-200 p-4 transition hover:border-blue-300 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800"
+                >
+                  <span className="font-bold text-blue-900 underline underline-offset-4 group-hover:text-blue-950">
+                    {title}
+                  </span>
+                  <span className="mt-2 text-sm leading-6 text-slate-700">
+                    {description}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <section aria-labelledby="platform-structure-title" className="mx-auto mb-8 max-w-7xl rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
           <h2 id="platform-structure-title" className="text-2xl font-extrabold tracking-tight text-slate-950">Plattformstruktur</h2>
           <PlatformStructure />

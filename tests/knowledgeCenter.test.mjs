@@ -85,6 +85,12 @@ test("uVi FAQ covers the requested topics without confusing the BEWO UVI", () =>
 test("sitemap preserves Partnernetzwerk and includes the uVi canonical route", async () => {
   const { default: sitemap } = await import("../src/app/sitemap.ts");
   const urls = sitemap().map(({ url }) => url);
+  assert.ok(urls.includes("https://www.bewo-group.de/haushalts-dashboard"));
+  assert.ok(urls.includes("https://www.bewo-group.de/uvi"));
+  assert.ok(urls.includes("https://www.bewo-group.de/heizkostenrechner"));
+  assert.ok(urls.includes("https://www.bewo-group.de/stromkostenrechner"));
+  assert.ok(urls.includes("https://www.bewo-group.de/wasserkostenrechner"));
+  assert.ok(urls.includes("https://www.bewo-group.de/verbrauchsrechner"));
   assert.ok(urls.includes("https://bewo-group.com/partnernetzwerk"));
   assert.ok(
     urls.includes(
