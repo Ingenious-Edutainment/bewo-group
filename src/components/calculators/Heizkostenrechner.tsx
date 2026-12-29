@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import CalculatorInput from "./CalculatorInput";
 import CalculatorDisclaimer from "./CalculatorDisclaimer";
 import CalculatorLayout from "./CalculatorLayout";
@@ -10,15 +10,21 @@ import {
   energyPriceNotice,
   getEnergyPrice,
   getEnergyUnit,
-  type EnergyType,
 } from "../../utils/energyPriceProvider";
+import {
+  applyHouseholdHeatingTransfer,
+  clearHouseholdHeatingTransfer,
+  readHouseholdHeatingTransfer,
+  type HouseholdHeatingEnergyType,
+  type HouseholdHeatingTransfer,
+} from "../../lib/householdDataTransfer";
 
 const energyOptions = [
   { value: "gas", label: "Gas" },
   { value: "heatingOil", label: "Heizöl" },
   { value: "districtHeating", label: "Fernwärme" },
   { value: "heatPump", label: "Wärmepumpe" },
-] satisfies { value: EnergyType; label: string }[];
+] satisfies { value: HouseholdHeatingEnergyType; label: string }[];
 
 const numberFormat = new Intl.NumberFormat("de-DE", {
   maximumFractionDigits: 2,
@@ -36,9 +42,45 @@ function parseNonNegativeNumber(value: string): number | null {
 export default function Heizkostenrechner() {
   const [areaInput, setAreaInput] = useState("");
   const [consumptionInput, setConsumptionInput] = useState("");
-  const [energyType, setEnergyType] = useState<EnergyType>("gas");
+  const [energyType, setEnergyType] =
+    useState<HouseholdHeatingEnergyType>("gas");
   const [priceInput, setPriceInput] = useState(String(getEnergyPrice("gas")));
   const [period, setPeriod] = useState("");
+  const [energyTypeTouched, setEnergyTypeTouched] = useState(false);
+  const [dashboardTransfer, setDashboardTransfer] =
+    useState<HouseholdHeatingTransfer | null>(null);
+
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      setDashboardTransfer(readHouseholdHeatingTransfer());
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
+  function takeOverDashboardValues() {
+    if (!dashboardTransfer) {
+      return;
+    }
+
+    const applied = applyHouseholdHeatingTransfer(
+      { area: areaInput, consumption: consumptionInput, energyType, period },
+      dashboardTransfer,
+      energyTypeTouched,
+    );
+
+    setAreaInput(applied.area);
+    setConsumptionInput(applied.consumption);
+    setPeriod(applied.period);
+
+    if (!energyTypeTouched) {
+      setEnergyType(applied.energyType);
+      setPriceInput(String(getEnergyPrice(applied.energyType)));
+    }
+
+    clearHouseholdHeatingTransfer();
+    setDashboardTransfer(null);
+  }
 
   const area = parseNonNegativeNumber(areaInput);
   const consumption = parseNonNegativeNumber(consumptionInput);
@@ -101,6 +143,27 @@ export default function Heizkostenrechner() {
         <p className="mt-2 text-sm leading-6 text-slate-600">
           Wählen Sie Ihre Energieart. Der Preisvorschlag kann angepasst werden.
         </p>
+        {dashboardTransfer ? (
+          <div className="mt-5 flex flex-col gap-3 rounded-xl border border-green-200 bg-green-50 p-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm leading-6 text-green-950">
+              Angaben aus dem Haushalts-Dashboard verfügbar.
+              Bereits manuell ausgefüllte Felder bleiben unverändert.
+              Die Verbräuche werden als Jahreswerte übernommen.
+            </p>
+            <button
+              type="button"
+              onClick={takeOverDashboardValues}
+              className="min-h-11 shrink-0 rounded-xl bg-green-700 px-4 py-2 text-sm font-bold text-white hover:bg-green-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-800"
+            >
+              Angaben aus dem Haushalts-Dashboard übernehmen
+            </button>
+          </div>
+        ) : (
+          <p className="mt-5 text-sm leading-6 text-slate-600">
+            Ohne Angaben aus dem Dashboard können Sie alle Werte weiterhin
+            manuell eingeben.
+          </p>
+        )}
         <div className="mt-6 grid gap-5 sm:grid-cols-2">
           <CalculatorInput
             id="heating-area"
@@ -119,6 +182,7 @@ export default function Heizkostenrechner() {
                 (option) => option.value === value,
               );
               if (selectedOption) {
+                setEnergyTypeTouched(true);
                 setEnergyType(selectedOption.value);
                 setPriceInput(String(getEnergyPrice(selectedOption.value)));
               }

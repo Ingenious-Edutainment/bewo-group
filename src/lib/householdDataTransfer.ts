@@ -18,7 +18,27 @@ export type HouseholdCostFields = {
   customCost: string;
 };
 
+export type HouseholdHeatingEnergyType =
+  | "gas"
+  | "heatingOil"
+  | "districtHeating"
+  | "heatPump";
+
+export type HouseholdHeatingTransfer = {
+  area: number | null;
+  annualConsumption: number | null;
+  energyType: HouseholdHeatingEnergyType;
+};
+
+export type HouseholdHeatingFields = {
+  area: string;
+  consumption: string;
+  energyType: HouseholdHeatingEnergyType;
+  period: string;
+};
+
 const storageKey = "bewo-household-cost-transfer";
+const heatingStorageKey = "bewo-household-heating-transfer";
 
 function isFiniteNumber(value: unknown): value is number {
   return typeof value === "number" && Number.isFinite(value) && value >= 0;
@@ -108,6 +128,76 @@ export function clearHouseholdCostTransfer(): void {
   }
 }
 
+export function saveHouseholdHeatingTransfer(
+  transfer: HouseholdHeatingTransfer,
+): void {
+  if (typeof window === "undefined") {
+    return;
+  }
+
+  try {
+    window.sessionStorage.setItem(heatingStorageKey, JSON.stringify(transfer));
+  } catch {
+    // The calculator remains usable if session storage is unavailable.
+  }
+}
+
+export function readHouseholdHeatingTransfer(): HouseholdHeatingTransfer | null {
+  if (typeof window === "undefined") {
+    return null;
+  }
+
+  try {
+    const raw = window.sessionStorage.getItem(heatingStorageKey);
+    if (!raw) {
+      return null;
+    }
+
+    const value = JSON.parse(raw) as Partial<HouseholdHeatingTransfer>;
+    const energyTypes = ["gas", "heatingOil", "districtHeating", "heatPump"];
+    if (
+      !energyTypes.includes(String(value.energyType)) ||
+      (value.area !== null &&
+        value.area !== undefined &&
+        !isFiniteNumber(value.area)) ||
+      (value.annualConsumption !== null &&
+        value.annualConsumption !== undefined &&
+        !isFiniteNumber(value.annualConsumption))
+    ) {
+      return null;
+    }
+
+    const area = isFiniteNumber(value.area) ? value.area : null;
+    const annualConsumption = isFiniteNumber(value.annualConsumption)
+      ? value.annualConsumption
+      : null;
+
+    if (area === null && annualConsumption === null) {
+      return null;
+    }
+
+    return {
+      area,
+      annualConsumption,
+      energyType: value.energyType as HouseholdHeatingTransfer["energyType"],
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function clearHouseholdHeatingTransfer(): void {
+  if (typeof window === "undefined") {
+    return;
+  }
+
+  try {
+    window.sessionStorage.removeItem(heatingStorageKey);
+  } catch {
+    // No action is required if session storage is unavailable.
+  }
+}
+
 function numberToInput(value: number | null): string {
   if (value === null) {
     return "";
@@ -149,5 +239,25 @@ export function applyHouseholdCostTransfer(
       current.customCost.trim() === ""
         ? numberToInput(transfer.extraCostMonthly)
         : current.customCost,
+  };
+}
+
+export function applyHouseholdHeatingTransfer(
+  current: HouseholdHeatingFields,
+  transfer: HouseholdHeatingTransfer,
+  energyTypeTouched: boolean,
+): HouseholdHeatingFields {
+  return {
+    area:
+      current.area.trim() === ""
+        ? numberToInput(transfer.area)
+        : current.area,
+    consumption:
+      current.consumption.trim() === ""
+        ? numberToInput(transfer.annualConsumption)
+        : current.consumption,
+    energyType:
+      !energyTypeTouched ? transfer.energyType : current.energyType,
+    period: current.period.trim() === "" ? "year" : current.period,
   };
 }
