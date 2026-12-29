@@ -45,9 +45,18 @@ export type HouseholdElectricityFields = {
   consumption: string;
 };
 
+export type HouseholdWaterTransfer = {
+  annualConsumptionM3: number | null;
+};
+
+export type HouseholdWaterFields = {
+  consumption: string;
+};
+
 const storageKey = "bewo-household-cost-transfer";
 const heatingStorageKey = "bewo-household-heating-transfer";
 const electricityStorageKey = "bewo-household-electricity-transfer";
+const waterStorageKey = "bewo-household-water-transfer";
 
 function isFiniteNumber(value: unknown): value is number {
   return typeof value === "number" && Number.isFinite(value) && value >= 0;
@@ -260,6 +269,56 @@ export function clearHouseholdElectricityTransfer(): void {
   }
 }
 
+export function saveHouseholdWaterTransfer(
+  transfer: HouseholdWaterTransfer,
+): void {
+  if (typeof window === "undefined") {
+    return;
+  }
+
+  try {
+    window.sessionStorage.setItem(waterStorageKey, JSON.stringify(transfer));
+  } catch {
+    // The calculator remains usable if session storage is unavailable.
+  }
+}
+
+export function readHouseholdWaterTransfer(): HouseholdWaterTransfer | null {
+  if (typeof window === "undefined") {
+    return null;
+  }
+
+  try {
+    const raw = window.sessionStorage.getItem(waterStorageKey);
+    if (!raw) {
+      return null;
+    }
+
+    const value = JSON.parse(raw) as Partial<HouseholdWaterTransfer>;
+    if (!isFiniteNumber(value.annualConsumptionM3)) {
+      return null;
+    }
+
+    return {
+      annualConsumptionM3: value.annualConsumptionM3,
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function clearHouseholdWaterTransfer(): void {
+  if (typeof window === "undefined") {
+    return;
+  }
+
+  try {
+    window.sessionStorage.removeItem(waterStorageKey);
+  } catch {
+    // No action is required if session storage is unavailable.
+  }
+}
+
 function numberToInput(value: number | null): string {
   if (value === null) {
     return "";
@@ -332,6 +391,18 @@ export function applyHouseholdElectricityTransfer(
     consumption:
       current.consumption.trim() === ""
         ? numberToInput(transfer.annualConsumptionKwh)
+        : current.consumption,
+  };
+}
+
+export function applyHouseholdWaterTransfer(
+  current: HouseholdWaterFields,
+  transfer: HouseholdWaterTransfer,
+): HouseholdWaterFields {
+  return {
+    consumption:
+      current.consumption.trim() === ""
+        ? numberToInput(transfer.annualConsumptionM3)
         : current.consumption,
   };
 }

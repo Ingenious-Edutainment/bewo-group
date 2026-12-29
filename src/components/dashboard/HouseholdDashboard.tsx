@@ -6,9 +6,11 @@ import {
   clearHouseholdCostTransfer,
   clearHouseholdElectricityTransfer,
   clearHouseholdHeatingTransfer,
+  clearHouseholdWaterTransfer,
   saveHouseholdCostTransfer,
   saveHouseholdElectricityTransfer,
   saveHouseholdHeatingTransfer,
+  saveHouseholdWaterTransfer,
 } from "../../lib/householdDataTransfer";
 import CalculatorInput from "../calculators/CalculatorInput";
 import CalculatorDisclaimer from "../calculators/CalculatorDisclaimer";
@@ -483,6 +485,17 @@ export default function HouseholdDashboard() {
     });
   }
 
+  function transferWaterData() {
+    if (waterConsumption === null) {
+      clearHouseholdWaterTransfer();
+      return;
+    }
+
+    saveHouseholdWaterTransfer({
+      annualConsumptionM3: waterConsumption,
+    });
+  }
+
   return (
     <main className="flex-1 bg-slate-50">
       <section className="bg-slate-950 text-white">
@@ -548,7 +561,9 @@ export default function HouseholdDashboard() {
                         ? transferHeatingData
                         : href === "/stromkostenrechner"
                           ? transferElectricityData
-                        : undefined
+                          : href === "/wasserkostenrechner"
+                            ? transferWaterData
+                            : undefined
                   }
                   className="group flex h-full min-h-28 flex-col rounded-2xl border border-slate-200 p-4 transition hover:border-blue-300 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800"
                 >

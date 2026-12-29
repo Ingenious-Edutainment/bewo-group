@@ -1,10 +1,14 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import {
+  calculateElectricityMeterCosts,
+} from "../src/lib/electricityMeterCosts.ts";
 
 const {
   applyHouseholdCostTransfer,
   applyHouseholdHeatingTransfer,
   applyHouseholdElectricityTransfer,
+  applyHouseholdWaterTransfer,
 } =
   await import("../src/lib/householdDataTransfer.ts");
 
@@ -140,4 +144,49 @@ test("dashboard electricity transfer preserves manual consumption", () => {
   );
 
   assert.deepEqual(applied, { consumption: "3000" });
+});
+
+test("dashboard water transfer fills empty annual consumption", () => {
+  const applied = applyHouseholdWaterTransfer(
+    { consumption: "" },
+    { annualConsumptionM3: 90 },
+  );
+
+  assert.deepEqual(applied, { consumption: "90" });
+});
+
+test("dashboard water transfer preserves manual consumption", () => {
+  const applied = applyHouseholdWaterTransfer(
+    { consumption: "110" },
+    { annualConsumptionM3: 90 },
+  );
+
+  assert.deepEqual(applied, { consumption: "110" });
+});
+
+test("monthly electricity meter costs are converted consistently", () => {
+  assert.deepEqual(
+    calculateElectricityMeterCosts("36", "monthly"),
+    { monthly: 36, yearly: 432 },
+  );
+});
+
+test("yearly electricity meter costs are converted consistently", () => {
+  assert.deepEqual(
+    calculateElectricityMeterCosts("36", "yearly"),
+    { monthly: 3, yearly: 36 },
+  );
+});
+
+test("empty or invalid electricity meter costs are handled safely", () => {
+  assert.deepEqual(calculateElectricityMeterCosts("", "monthly"), {
+    monthly: 0,
+    yearly: 0,
+  });
+  assert.deepEqual(calculateElectricityMeterCosts("0", "yearly"), {
+    monthly: 0,
+    yearly: 0,
+  });
+  assert.equal(calculateElectricityMeterCosts("-1", "monthly"), null);
+  assert.equal(calculateElectricityMeterCosts("invalid", "yearly"), null);
 });

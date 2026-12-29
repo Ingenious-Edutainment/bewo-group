@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import CalculatorInput from "./CalculatorInput";
 import CalculatorDisclaimer from "./CalculatorDisclaimer";
 import CalculatorLayout from "./CalculatorLayout";
@@ -12,6 +12,12 @@ import {
   getWasteWaterPrice,
   waterPriceNotice,
 } from "../../utils/waterPriceProvider";
+import {
+  applyHouseholdWaterTransfer,
+  clearHouseholdWaterTransfer,
+  readHouseholdWaterTransfer,
+  type HouseholdWaterTransfer,
+} from "../../lib/householdDataTransfer";
 
 const numberFormat = new Intl.NumberFormat("de-DE", {
   maximumFractionDigits: 2,
@@ -50,6 +56,31 @@ export default function Wasserkostenrechner() {
     String(getWasteWaterPrice()),
   );
   const [baseFeeInput, setBaseFeeInput] = useState(String(getBaseFee()));
+  const [dashboardTransfer, setDashboardTransfer] =
+    useState<HouseholdWaterTransfer | null>(null);
+
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      setDashboardTransfer(readHouseholdWaterTransfer());
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
+  function takeOverDashboardValues() {
+    if (!dashboardTransfer) {
+      return;
+    }
+
+    const applied = applyHouseholdWaterTransfer(
+      { consumption: consumptionInput },
+      dashboardTransfer,
+    );
+
+    setConsumptionInput(applied.consumption);
+    clearHouseholdWaterTransfer();
+    setDashboardTransfer(null);
+  }
 
   const annualConsumption = parseNonNegativeNumber(consumptionInput);
   const people = parsePositiveInteger(peopleInput);
@@ -103,6 +134,27 @@ export default function Wasserkostenrechner() {
           Die PLZ ist optional und dient derzeit nur als Eingabe, nicht zur
           Preisermittlung.
         </p>
+        {dashboardTransfer ? (
+          <div className="mt-5 flex flex-col gap-3 rounded-xl border border-green-200 bg-green-50 p-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm leading-6 text-green-950">
+              Angaben aus dem Haushalts-Dashboard verfügbar.
+              Bereits manuell ausgefüllte Felder bleiben unverändert.
+              Übernommen wird nur der Jahresverbrauch in m³.
+            </p>
+            <button
+              type="button"
+              onClick={takeOverDashboardValues}
+              className="min-h-11 shrink-0 rounded-xl bg-green-700 px-4 py-2 text-sm font-bold text-white hover:bg-green-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-800"
+            >
+              Angaben aus dem Haushalts-Dashboard übernehmen
+            </button>
+          </div>
+        ) : (
+          <p className="mt-5 text-sm leading-6 text-slate-600">
+            Ohne Angaben aus dem Dashboard können Sie alle Werte weiterhin
+            manuell eingeben.
+          </p>
+        )}
         <div className="mt-6 grid gap-5 sm:grid-cols-2">
           <div>
             <label

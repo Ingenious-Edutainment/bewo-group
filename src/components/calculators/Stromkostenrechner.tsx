@@ -12,6 +12,10 @@ import {
   readHouseholdElectricityTransfer,
   type HouseholdElectricityTransfer,
 } from "../../lib/householdDataTransfer";
+import {
+  calculateElectricityMeterCosts,
+  type ElectricityMeterPeriod,
+} from "../../lib/electricityMeterCosts";
 
 const numberFormat = new Intl.NumberFormat("de-DE", {
   maximumFractionDigits: 2,
@@ -29,6 +33,9 @@ function parseNonNegativeNumber(value: string): number | null {
 export default function Stromkostenrechner() {
   const [consumptionInput, setConsumptionInput] = useState("");
   const [priceInput, setPriceInput] = useState("");
+  const [meterAmountInput, setMeterAmountInput] = useState("");
+  const [meterPeriod, setMeterPeriod] =
+    useState<ElectricityMeterPeriod>("monthly");
   const [dashboardTransfer, setDashboardTransfer] =
     useState<HouseholdElectricityTransfer | null>(null);
 
@@ -65,6 +72,24 @@ export default function Stromkostenrechner() {
     annualElectricityCost !== null && Number.isFinite(annualElectricityCost)
       ? annualElectricityCost
       : null;
+  const meterCosts = calculateElectricityMeterCosts(
+    meterAmountInput,
+    meterPeriod,
+  );
+  const validMeterCosts =
+    meterCosts !== null &&
+    Number.isFinite(meterCosts.monthly) &&
+    Number.isFinite(meterCosts.yearly)
+      ? meterCosts
+      : null;
+  const annualTotalElectricityCost =
+    validAnnualElectricityCost !== null && validMeterCosts !== null
+      ? validAnnualElectricityCost + validMeterCosts.yearly
+      : null;
+  const monthlyTotalElectricityCost =
+    annualTotalElectricityCost === null
+      ? null
+      : annualTotalElectricityCost / 12;
 
   return (
     <CalculatorLayout
@@ -115,20 +140,86 @@ export default function Stromkostenrechner() {
             value={priceInput}
             onChange={setPriceInput}
           />
+          <CalculatorInput
+            id="electricity-meter-cost"
+            label="Stromzähler-Miete / Messentgelt"
+            unit="€"
+            value={meterAmountInput}
+            onChange={setMeterAmountInput}
+          />
+          <CalculatorInput
+            id="electricity-meter-period"
+            label="Zeitraum für Zählerkosten"
+            unit=""
+            value={meterPeriod}
+            onChange={(value) => {
+              if (value === "monthly" || value === "yearly") {
+                setMeterPeriod(value);
+              }
+            }}
+            options={[
+              { value: "monthly", label: "Monatlich" },
+              { value: "yearly", label: "Jährlich" },
+            ]}
+          />
         </div>
+        <p className="mt-4 text-sm leading-6 text-slate-600">
+          Nur eintragen, wenn die Zählerkosten separat berechnet werden und
+          nicht bereits im Grundpreis enthalten sind.
+        </p>
         <div className="mt-6">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <ResultCard
+              title="Verbrauchskosten pro Jahr"
+              value={
+                validAnnualElectricityCost === null
+                  ? null
+                  : numberFormat.format(validAnnualElectricityCost)
+              }
+              unit="€"
+            />
+            <ResultCard
+              title="Zusätzliche Zählerkosten pro Monat"
+              value={
+                validMeterCosts === null
+                  ? null
+                  : numberFormat.format(validMeterCosts.monthly)
+              }
+              unit="€"
+            />
+            <ResultCard
+              title="Zusätzliche Zählerkosten pro Jahr"
+              value={
+                validMeterCosts === null
+                  ? null
+                  : numberFormat.format(validMeterCosts.yearly)
+              }
+              unit="€"
+            />
+            <ResultCard
+              title="Gesamtkosten pro Monat"
+              value={
+                monthlyTotalElectricityCost === null
+                  ? null
+                  : numberFormat.format(monthlyTotalElectricityCost)
+              }
+              unit="€"
+            />
+          </div>
           <ResultCard
             title="Geschätzte Stromkosten pro Jahr"
             value={
-              validAnnualElectricityCost === null
+              annualTotalElectricityCost === null
                 ? null
-                : numberFormat.format(validAnnualElectricityCost)
+                : numberFormat.format(annualTotalElectricityCost)
             }
             unit="€"
             description={
               validAnnualElectricityCost === null
                 ? "Geben Sie Jahresverbrauch und Strompreis ein."
-                : `${consumptionInput} kWh × ${priceInput} € je kWh`
+                : validMeterCosts === null
+                  ? "Geben Sie einen gültigen Zählerkostenbetrag ein."
+                  : `${consumptionInput} kWh × ${priceInput} € je kWh plus ${numberFormat.format(validMeterCosts.yearly)} € Zählerkosten pro Jahr`
             }
           />
         </div>
