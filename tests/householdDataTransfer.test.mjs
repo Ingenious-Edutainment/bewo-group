@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 const {
   applyHouseholdCostTransfer,
   applyHouseholdHeatingTransfer,
+  applyHouseholdElectricityTransfer,
 } =
   await import("../src/lib/householdDataTransfer.ts");
 
@@ -121,4 +122,22 @@ test("dashboard heating transfer preserves manual fields", () => {
     energyType: "heatingOil",
     period: "month",
   });
+});
+
+test("dashboard electricity transfer fills empty annual consumption", () => {
+  const applied = applyHouseholdElectricityTransfer(
+    { consumption: "" },
+    { annualConsumptionKwh: 2500 },
+  );
+
+  assert.deepEqual(applied, { consumption: "2500" });
+});
+
+test("dashboard electricity transfer preserves manual consumption", () => {
+  const applied = applyHouseholdElectricityTransfer(
+    { consumption: "3000" },
+    { annualConsumptionKwh: 2500 },
+  );
+
+  assert.deepEqual(applied, { consumption: "3000" });
 });

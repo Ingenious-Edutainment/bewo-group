@@ -4,8 +4,10 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   clearHouseholdCostTransfer,
+  clearHouseholdElectricityTransfer,
   clearHouseholdHeatingTransfer,
   saveHouseholdCostTransfer,
+  saveHouseholdElectricityTransfer,
   saveHouseholdHeatingTransfer,
 } from "../../lib/householdDataTransfer";
 import CalculatorInput from "../calculators/CalculatorInput";
@@ -470,6 +472,17 @@ export default function HouseholdDashboard() {
     });
   }
 
+  function transferElectricityData() {
+    if (electricityConsumption === null) {
+      clearHouseholdElectricityTransfer();
+      return;
+    }
+
+    saveHouseholdElectricityTransfer({
+      annualConsumptionKwh: electricityConsumption,
+    });
+  }
+
   return (
     <main className="flex-1 bg-slate-50">
       <section className="bg-slate-950 text-white">
@@ -533,6 +546,8 @@ export default function HouseholdDashboard() {
                       ? transferHouseholdCosts
                       : href === "/heizkostenrechner"
                         ? transferHeatingData
+                        : href === "/stromkostenrechner"
+                          ? transferElectricityData
                         : undefined
                   }
                   className="group flex h-full min-h-28 flex-col rounded-2xl border border-slate-200 p-4 transition hover:border-blue-300 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800"

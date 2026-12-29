@@ -37,8 +37,17 @@ export type HouseholdHeatingFields = {
   period: string;
 };
 
+export type HouseholdElectricityTransfer = {
+  annualConsumptionKwh: number | null;
+};
+
+export type HouseholdElectricityFields = {
+  consumption: string;
+};
+
 const storageKey = "bewo-household-cost-transfer";
 const heatingStorageKey = "bewo-household-heating-transfer";
+const electricityStorageKey = "bewo-household-electricity-transfer";
 
 function isFiniteNumber(value: unknown): value is number {
   return typeof value === "number" && Number.isFinite(value) && value >= 0;
@@ -198,6 +207,59 @@ export function clearHouseholdHeatingTransfer(): void {
   }
 }
 
+export function saveHouseholdElectricityTransfer(
+  transfer: HouseholdElectricityTransfer,
+): void {
+  if (typeof window === "undefined") {
+    return;
+  }
+
+  try {
+    window.sessionStorage.setItem(
+      electricityStorageKey,
+      JSON.stringify(transfer),
+    );
+  } catch {
+    // The calculator remains usable if session storage is unavailable.
+  }
+}
+
+export function readHouseholdElectricityTransfer(): HouseholdElectricityTransfer | null {
+  if (typeof window === "undefined") {
+    return null;
+  }
+
+  try {
+    const raw = window.sessionStorage.getItem(electricityStorageKey);
+    if (!raw) {
+      return null;
+    }
+
+    const value = JSON.parse(raw) as Partial<HouseholdElectricityTransfer>;
+    if (!isFiniteNumber(value.annualConsumptionKwh)) {
+      return null;
+    }
+
+    return {
+      annualConsumptionKwh: value.annualConsumptionKwh,
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function clearHouseholdElectricityTransfer(): void {
+  if (typeof window === "undefined") {
+    return;
+  }
+
+  try {
+    window.sessionStorage.removeItem(electricityStorageKey);
+  } catch {
+    // No action is required if session storage is unavailable.
+  }
+}
+
 function numberToInput(value: number | null): string {
   if (value === null) {
     return "";
@@ -259,5 +321,17 @@ export function applyHouseholdHeatingTransfer(
     energyType:
       !energyTypeTouched ? transfer.energyType : current.energyType,
     period: current.period.trim() === "" ? "year" : current.period,
+  };
+}
+
+export function applyHouseholdElectricityTransfer(
+  current: HouseholdElectricityFields,
+  transfer: HouseholdElectricityTransfer,
+): HouseholdElectricityFields {
+  return {
+    consumption:
+      current.consumption.trim() === ""
+        ? numberToInput(transfer.annualConsumptionKwh)
+        : current.consumption,
   };
 }

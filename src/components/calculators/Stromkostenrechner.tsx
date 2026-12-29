@@ -1,11 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import CalculatorInput from "./CalculatorInput";
 import CalculatorDisclaimer from "./CalculatorDisclaimer";
 import CalculatorLayout from "./CalculatorLayout";
 import InfoCard from "./InfoCard";
 import ResultCard from "./ResultCard";
+import {
+  applyHouseholdElectricityTransfer,
+  clearHouseholdElectricityTransfer,
+  readHouseholdElectricityTransfer,
+  type HouseholdElectricityTransfer,
+} from "../../lib/householdDataTransfer";
 
 const numberFormat = new Intl.NumberFormat("de-DE", {
   maximumFractionDigits: 2,
@@ -23,6 +29,31 @@ function parseNonNegativeNumber(value: string): number | null {
 export default function Stromkostenrechner() {
   const [consumptionInput, setConsumptionInput] = useState("");
   const [priceInput, setPriceInput] = useState("");
+  const [dashboardTransfer, setDashboardTransfer] =
+    useState<HouseholdElectricityTransfer | null>(null);
+
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      setDashboardTransfer(readHouseholdElectricityTransfer());
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
+  function takeOverDashboardValues() {
+    if (!dashboardTransfer) {
+      return;
+    }
+
+    const applied = applyHouseholdElectricityTransfer(
+      { consumption: consumptionInput },
+      dashboardTransfer,
+    );
+
+    setConsumptionInput(applied.consumption);
+    clearHouseholdElectricityTransfer();
+    setDashboardTransfer(null);
+  }
 
   const annualConsumption = parseNonNegativeNumber(consumptionInput);
   const pricePerKilowattHour = parseNonNegativeNumber(priceInput);
@@ -48,6 +79,27 @@ export default function Stromkostenrechner() {
         <p className="mt-2 text-sm leading-6 text-slate-600">
           Geben Sie Ihren Jahresverbrauch und den Preis je Kilowattstunde ein.
         </p>
+        {dashboardTransfer ? (
+          <div className="mt-5 flex flex-col gap-3 rounded-xl border border-green-200 bg-green-50 p-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm leading-6 text-green-950">
+              Angaben aus dem Haushalts-Dashboard verfügbar.
+              Bereits manuell ausgefüllte Felder bleiben unverändert.
+              Übernommen wird nur der Jahresverbrauch in kWh.
+            </p>
+            <button
+              type="button"
+              onClick={takeOverDashboardValues}
+              className="min-h-11 shrink-0 rounded-xl bg-green-700 px-4 py-2 text-sm font-bold text-white hover:bg-green-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-800"
+            >
+              Angaben aus dem Haushalts-Dashboard übernehmen
+            </button>
+          </div>
+        ) : (
+          <p className="mt-5 text-sm leading-6 text-slate-600">
+            Ohne Angaben aus dem Dashboard können Sie alle Werte weiterhin
+            manuell eingeben.
+          </p>
+        )}
         <div className="mt-6 grid gap-5 sm:grid-cols-2">
           <CalculatorInput
             id="electricity-consumption"
