@@ -1,11 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import CalculatorInput from "./CalculatorInput";
 import CalculatorDisclaimer from "./CalculatorDisclaimer";
 import CalculatorLayout from "./CalculatorLayout";
 import InfoCard from "./InfoCard";
 import ResultCard from "./ResultCard";
+import {
+  applyHouseholdCostTransfer,
+  clearHouseholdCostTransfer,
+  readHouseholdCostTransfer,
+  type HouseholdCostTransfer,
+} from "../../lib/householdDataTransfer";
 
 const numberFormat = new Intl.NumberFormat("de-DE", {
   maximumFractionDigits: 2,
@@ -32,6 +38,45 @@ export default function Haushaltskostenrechner() {
   const [additionalCostsInput, setAdditionalCostsInput] = useState("");
   const [customLabel, setCustomLabel] = useState("");
   const [customCostInput, setCustomCostInput] = useState("");
+  const [dashboardTransfer, setDashboardTransfer] =
+    useState<HouseholdCostTransfer | null>(null);
+
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      setDashboardTransfer(readHouseholdCostTransfer());
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
+  function takeOverDashboardValues() {
+    if (!dashboardTransfer) {
+      return;
+    }
+
+    const applied = applyHouseholdCostTransfer(
+      {
+        rent: rentInput,
+        electricity: electricityInput,
+        heating: heatingInput,
+        water: waterInput,
+        additionalCosts: additionalCostsInput,
+        customLabel,
+        customCost: customCostInput,
+      },
+      dashboardTransfer,
+    );
+
+    setRentInput(applied.rent);
+    setElectricityInput(applied.electricity);
+    setHeatingInput(applied.heating);
+    setWaterInput(applied.water);
+    setAdditionalCostsInput(applied.additionalCosts);
+    setCustomLabel(applied.customLabel);
+    setCustomCostInput(applied.customCost);
+    clearHouseholdCostTransfer();
+    setDashboardTransfer(null);
+  }
 
   const costInputs = [
     rentInput,
@@ -78,6 +123,26 @@ export default function Haushaltskostenrechner() {
         <p className="mt-2 text-sm leading-6 text-slate-600">
           Nicht ausgefüllte Kostenfelder werden als 0 € gerechnet.
         </p>
+        {dashboardTransfer ? (
+          <div className="mt-5 flex flex-col gap-3 rounded-xl border border-green-200 bg-green-50 p-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm leading-6 text-green-950">
+              Angaben aus dem Haushalts-Dashboard verfügbar.
+              Bereits manuell ausgefüllte Felder bleiben unverändert.
+            </p>
+            <button
+              type="button"
+              onClick={takeOverDashboardValues}
+              className="min-h-11 shrink-0 rounded-xl bg-green-700 px-4 py-2 text-sm font-bold text-white hover:bg-green-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-800"
+            >
+              Angaben aus dem Haushalts-Dashboard übernehmen
+            </button>
+          </div>
+        ) : (
+          <p className="mt-5 text-sm leading-6 text-slate-600">
+            Ohne Angaben aus dem Dashboard können Sie alle Werte weiterhin
+            manuell eingeben.
+          </p>
+        )}
         <div className="mt-6 grid gap-5 sm:grid-cols-2">
           <CalculatorInput
             id="household-rent"

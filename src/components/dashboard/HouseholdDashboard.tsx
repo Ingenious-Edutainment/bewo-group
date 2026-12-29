@@ -2,6 +2,10 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import {
+  clearHouseholdCostTransfer,
+  saveHouseholdCostTransfer,
+} from "../../lib/householdDataTransfer";
 import CalculatorInput from "../calculators/CalculatorInput";
 import CalculatorDisclaimer from "../calculators/CalculatorDisclaimer";
 import {
@@ -421,6 +425,28 @@ export default function HouseholdDashboard() {
     0,
   );
 
+  function transferHouseholdCosts() {
+    if (!calculations) {
+      clearHouseholdCostTransfer();
+      return;
+    }
+
+    const electricityCostMonthly =
+      electricityConsumption !== null
+        ? (electricityConsumption * getEnergyPrice("electricity")) / 12
+        : null;
+
+    saveHouseholdCostTransfer({
+      rentMonthly: rent,
+      electricityCostMonthly,
+      heatingCostMonthly: calculations.monthlyEnergy - electricityCostMonthly!,
+      waterCostMonthly: calculations.monthlyWater,
+      additionalHousingCostMonthly: additionalHousing,
+      extraLabel: extraLabel.trim() || null,
+      extraCostMonthly: extraCost,
+    });
+  }
+
   return (
     <main className="flex-1 bg-slate-50">
       <section className="bg-slate-950 text-white">
@@ -479,6 +505,11 @@ export default function HouseholdDashboard() {
               <li key={href}>
                 <Link
                   href={href}
+                  onClick={
+                    href === "/haushaltskostenrechner"
+                      ? transferHouseholdCosts
+                      : undefined
+                  }
                   className="group flex h-full min-h-28 flex-col rounded-2xl border border-slate-200 p-4 transition hover:border-blue-300 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800"
                 >
                   <span className="font-bold text-blue-900 underline underline-offset-4 group-hover:text-blue-950">
