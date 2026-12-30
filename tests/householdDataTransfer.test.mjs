@@ -9,6 +9,7 @@ const {
   applyHouseholdHeatingTransfer,
   applyHouseholdElectricityTransfer,
   applyHouseholdWaterTransfer,
+  applyHouseholdConsumptionTransfer,
 } =
   await import("../src/lib/householdDataTransfer.ts");
 
@@ -189,4 +190,58 @@ test("empty or invalid electricity meter costs are handled safely", () => {
   });
   assert.equal(calculateElectricityMeterCosts("-1", "monthly"), null);
   assert.equal(calculateElectricityMeterCosts("invalid", "yearly"), null);
+});
+
+test("dashboard consumption transfer fills electricity data into empty fields", () => {
+  const applied = applyHouseholdConsumptionTransfer(
+    {
+      area: "",
+      consumption: "",
+      kind: "electricity",
+      unit: "kWh",
+      period: "",
+    },
+    {
+      area: 80,
+      annualConsumption: 2500,
+      kind: "electricity",
+      unit: "kWh",
+    },
+    false,
+  );
+
+  assert.deepEqual(applied, {
+    area: "80",
+    consumption: "2500",
+    kind: "electricity",
+    unit: "kWh",
+    period: "year",
+  });
+});
+
+test("dashboard consumption transfer preserves manual values", () => {
+  const applied = applyHouseholdConsumptionTransfer(
+    {
+      area: "95",
+      consumption: "3000",
+      kind: "water",
+      unit: "m³",
+      period: "month",
+    },
+    {
+      area: 80,
+      annualConsumption: 2500,
+      kind: "electricity",
+      unit: "kWh",
+    },
+    true,
+  );
+
+  assert.deepEqual(applied, {
+    area: "95",
+    consumption: "3000",
+    kind: "water",
+    unit: "m³",
+    period: "month",
+  });
 });

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import CalculatorInput from "./CalculatorInput";
 import CalculatorDisclaimer from "./CalculatorDisclaimer";
 import CalculatorLayout from "./CalculatorLayout";
@@ -10,6 +10,13 @@ import {
   getEnergyUnit,
   type ConsumptionType,
 } from "../../utils/energyPriceProvider";
+import {
+  applyHouseholdConsumptionTransfer,
+  clearHouseholdConsumptionTransfer,
+  readHouseholdConsumptionTransfer,
+  type HouseholdConsumptionTransfer,
+  type HouseholdConsumptionKind,
+} from "../../lib/householdDataTransfer";
 
 const numberFormat = new Intl.NumberFormat("de-DE", {
   maximumFractionDigits: 2,
@@ -48,8 +55,51 @@ export default function Verbrauchsrechner() {
   const [consumptionInput, setConsumptionInput] = useState("");
   const [consumptionType, setConsumptionType] =
     useState<ConsumptionType>("electricity");
-  const [unit, setUnit] = useState<string>(getEnergyUnit("electricity"));
+  const [unit, setUnit] = useState<"kWh" | "Liter" | "m³">(
+    getEnergyUnit("electricity"),
+  );
   const [period, setPeriod] = useState("");
+  const [kindTouched, setKindTouched] = useState(false);
+  const [dashboardTransfer, setDashboardTransfer] =
+    useState<HouseholdConsumptionTransfer | null>(null);
+
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      setDashboardTransfer(readHouseholdConsumptionTransfer());
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
+  function takeOverDashboardValues() {
+    if (!dashboardTransfer) {
+      return;
+    }
+
+    const applied = applyHouseholdConsumptionTransfer(
+      {
+        area: areaInput,
+        consumption: consumptionInput,
+        kind: consumptionType as HouseholdConsumptionKind,
+        unit,
+        period,
+      },
+      dashboardTransfer,
+      kindTouched,
+    );
+
+    setAreaInput(applied.area);
+    setConsumptionInput(applied.consumption);
+    setPeriod(applied.period);
+
+    if (!kindTouched) {
+      setConsumptionType(applied.kind);
+      setUnit(applied.unit);
+    }
+
+    clearHouseholdConsumptionTransfer();
+    setDashboardTransfer(null);
+  }
 
   const area = parseNonNegativeNumber(areaInput);
   const consumption = parseNonNegativeNumber(consumptionInput);
@@ -60,7 +110,6 @@ export default function Verbrauchsrechner() {
     area !== null &&
     area > 0 &&
     consumption !== null &&
-    unit !== "" &&
     period !== "";
   const annualConsumption =
     hasValidInputs && consumption !== null
@@ -100,6 +149,27 @@ export default function Verbrauchsrechner() {
         <p className="mt-2 text-sm leading-6 text-slate-600">
           Wählen Sie Einheit und Zeitraum Ihres Verbrauchswerts aus.
         </p>
+        {dashboardTransfer ? (
+          <div className="mt-5 flex flex-col gap-3 rounded-xl border border-green-200 bg-green-50 p-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm leading-6 text-green-950">
+              Angaben aus dem Haushalts-Dashboard verfügbar.
+              Bereits manuell ausgefüllte Felder bleiben unverändert.
+              Übernommen werden Wohnfläche und Jahresverbrauch in kWh.
+            </p>
+            <button
+              type="button"
+              onClick={takeOverDashboardValues}
+              className="min-h-11 shrink-0 rounded-xl bg-green-700 px-4 py-2 text-sm font-bold text-white hover:bg-green-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-800"
+            >
+              Angaben aus dem Haushalts-Dashboard übernehmen
+            </button>
+          </div>
+        ) : (
+          <p className="mt-5 text-sm leading-6 text-slate-600">
+            Ohne Angaben aus dem Dashboard können Sie alle Werte weiterhin
+            manuell eingeben.
+          </p>
+        )}
         <div className="mt-6 grid gap-5 sm:grid-cols-2">
           <CalculatorInput
             id="consumption-area"
@@ -125,6 +195,7 @@ export default function Verbrauchsrechner() {
                 (type) => type.value === value,
               );
               if (selectedType) {
+                setKindTouched(true);
                 setConsumptionType(selectedType.value);
                 setUnit(getEnergyUnit(selectedType.value));
               }
@@ -139,7 +210,11 @@ export default function Verbrauchsrechner() {
             label="Einheit"
             unit=""
             value={unit}
-            onChange={setUnit}
+            onChange={(value) => {
+              if (value === "kWh" || value === "Liter" || value === "m³") {
+                setUnit(value);
+              }
+            }}
             options={unitOptions}
           />
           <CalculatorInput

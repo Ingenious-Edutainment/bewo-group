@@ -167,7 +167,7 @@ export default function Stromkostenrechner() {
           Nur eintragen, wenn die Zählerkosten separat berechnet werden und
           nicht bereits im Grundpreis enthalten sind.
         </p>
-        <div className="mt-6">
+        <div className="mt-6 grid gap-4">
           <div className="grid gap-4 sm:grid-cols-2">
             <ResultCard
               title="Verbrauchskosten pro Jahr"

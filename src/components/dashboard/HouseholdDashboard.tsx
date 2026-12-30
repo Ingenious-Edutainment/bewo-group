@@ -5,10 +5,12 @@ import Link from "next/link";
 import {
   clearHouseholdCostTransfer,
   clearHouseholdElectricityTransfer,
+  clearHouseholdConsumptionTransfer,
   clearHouseholdHeatingTransfer,
   clearHouseholdWaterTransfer,
   saveHouseholdCostTransfer,
   saveHouseholdElectricityTransfer,
+  saveHouseholdConsumptionTransfer,
   saveHouseholdHeatingTransfer,
   saveHouseholdWaterTransfer,
 } from "../../lib/householdDataTransfer";
@@ -496,6 +498,23 @@ export default function HouseholdDashboard() {
     });
   }
 
+  function transferConsumptionData() {
+    if (
+      (area === null || area <= 0) &&
+      electricityConsumption === null
+    ) {
+      clearHouseholdConsumptionTransfer();
+      return;
+    }
+
+    saveHouseholdConsumptionTransfer({
+      area: area !== null && area > 0 ? area : null,
+      annualConsumption: electricityConsumption,
+      kind: "electricity",
+      unit: "kWh",
+    });
+  }
+
   return (
     <main className="flex-1 bg-slate-50">
       <section className="bg-slate-950 text-white">
@@ -563,7 +582,9 @@ export default function HouseholdDashboard() {
                           ? transferElectricityData
                           : href === "/wasserkostenrechner"
                             ? transferWaterData
-                            : undefined
+                            : href === "/verbrauchsrechner"
+                              ? transferConsumptionData
+                              : undefined
                   }
                   className="group flex h-full min-h-28 flex-col rounded-2xl border border-slate-200 p-4 transition hover:border-blue-300 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800"
                 >

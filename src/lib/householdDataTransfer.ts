@@ -53,10 +53,33 @@ export type HouseholdWaterFields = {
   consumption: string;
 };
 
+export type HouseholdConsumptionKind =
+  | "electricity"
+  | "heatPump"
+  | "gas"
+  | "heatingOil"
+  | "water";
+
+export type HouseholdConsumptionTransfer = {
+  area: number | null;
+  annualConsumption: number | null;
+  kind: HouseholdConsumptionKind;
+  unit: "kWh" | "Liter" | "m³";
+};
+
+export type HouseholdConsumptionFields = {
+  area: string;
+  consumption: string;
+  kind: HouseholdConsumptionKind;
+  unit: "kWh" | "Liter" | "m³";
+  period: string;
+};
+
 const storageKey = "bewo-household-cost-transfer";
 const heatingStorageKey = "bewo-household-heating-transfer";
 const electricityStorageKey = "bewo-household-electricity-transfer";
 const waterStorageKey = "bewo-household-water-transfer";
+const consumptionStorageKey = "bewo-household-consumption-transfer";
 
 function isFiniteNumber(value: unknown): value is number {
   return typeof value === "number" && Number.isFinite(value) && value >= 0;
@@ -319,6 +342,81 @@ export function clearHouseholdWaterTransfer(): void {
   }
 }
 
+export function saveHouseholdConsumptionTransfer(
+  transfer: HouseholdConsumptionTransfer,
+): void {
+  if (typeof window === "undefined") {
+    return;
+  }
+
+  try {
+    window.sessionStorage.setItem(
+      consumptionStorageKey,
+      JSON.stringify(transfer),
+    );
+  } catch {
+    // The calculator remains usable if session storage is unavailable.
+  }
+}
+
+export function readHouseholdConsumptionTransfer(): HouseholdConsumptionTransfer | null {
+  if (typeof window === "undefined") {
+    return null;
+  }
+
+  try {
+    const raw = window.sessionStorage.getItem(consumptionStorageKey);
+    if (!raw) {
+      return null;
+    }
+
+    const value = JSON.parse(raw) as Partial<HouseholdConsumptionTransfer>;
+    const kinds = ["electricity", "heatPump", "gas", "heatingOil", "water"];
+    const units = ["kWh", "Liter", "m³"];
+    if (
+      !kinds.includes(String(value.kind)) ||
+      !units.includes(String(value.unit)) ||
+      (value.area !== null &&
+        value.area !== undefined &&
+        !isFiniteNumber(value.area)) ||
+      (value.annualConsumption !== null &&
+        value.annualConsumption !== undefined &&
+        !isFiniteNumber(value.annualConsumption))
+    ) {
+      return null;
+    }
+
+    const area = isFiniteNumber(value.area) ? value.area : null;
+    const annualConsumption = isFiniteNumber(value.annualConsumption)
+      ? value.annualConsumption
+      : null;
+    if (area === null && annualConsumption === null) {
+      return null;
+    }
+
+    return {
+      area,
+      annualConsumption,
+      kind: value.kind as HouseholdConsumptionKind,
+      unit: value.unit as HouseholdConsumptionTransfer["unit"],
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function clearHouseholdConsumptionTransfer(): void {
+  if (typeof window === "undefined") {
+    return;
+  }
+
+  try {
+    window.sessionStorage.removeItem(consumptionStorageKey);
+  } catch {
+    // No action is required if session storage is unavailable.
+  }
+}
+
 function numberToInput(value: number | null): string {
   if (value === null) {
     return "";
@@ -404,5 +502,25 @@ export function applyHouseholdWaterTransfer(
       current.consumption.trim() === ""
         ? numberToInput(transfer.annualConsumptionM3)
         : current.consumption,
+  };
+}
+
+export function applyHouseholdConsumptionTransfer(
+  current: HouseholdConsumptionFields,
+  transfer: HouseholdConsumptionTransfer,
+  kindTouched: boolean,
+): HouseholdConsumptionFields {
+  return {
+    area:
+      current.area.trim() === ""
+        ? numberToInput(transfer.area)
+        : current.area,
+    consumption:
+      current.consumption.trim() === ""
+        ? numberToInput(transfer.annualConsumption)
+        : current.consumption,
+    kind: kindTouched ? current.kind : transfer.kind,
+    unit: kindTouched ? current.unit : transfer.unit,
+    period: current.period.trim() === "" ? "year" : current.period,
   };
 }
